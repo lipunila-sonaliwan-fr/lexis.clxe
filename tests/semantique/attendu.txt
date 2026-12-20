@@ -1,0 +1,72 @@
+--- nombres
+2.5 2 1 2 -2 1.5 1024 1.4142135623730951 1000 31 5 -9223372036854775808
+-9223372036854775808 4.5 0.3333333333333333 25 34 43 ab vrai faux
+0.30000000000000004 1e+20 1 0 4
+vrai vrai vrai vrai faux vrai faux
+défaut x  faux vrai 2 5 3
+capturé : division par zéro
+capturé : modulo par zéro
+capturé : opération « + » impossible sur une table (métaméthode __add absente)
+capturé : comparaison « < » impossible entre chaine et nombre
+--- boucles
+10 7 4 1 
+0 0.25 0.5 0.75 1 
+1 3 5 7 
+2 4 6 
+1 2 3 
+11 21 31 
+1 = 10 ;2 = 20 ;NOM = x ;5 = cinq ;
+[ligne un][ligne deux]
+--- tables
+3 z  Dupont Brest  z-a-b
+z 2
+b 1
+9 
+a5 Dupont!
+7 7 7 1
+ nul
+profond 1 1
+modifié
+[1,"deux",{"TROIS":3}]
+--- métatables
+Ada : 75 € 75
+plus 5
+nul
+--- noms et appels
+2 2 2
+Bonjour Ada Lovelace
+Bonjour Bob 
+12 25 6
+42
+capturé : procédure ou fonction inconnue : inconnue
+6
+17 12 8 3
+150
+capturé : profondeur d'appel maximale atteinte (récursion infinie ?)
+--- erreurs
+levée : montant invalide
+table : 42
+profond : au fond
+principal.prg:250: au fond
+pile d'appels :
+  principal.prg:250 dans PROFOND
+  principal.prg:252 dans PROFOND
+  principal.prg:252 dans PROFOND
+  principal.prg:252 dans PROFOND
+  principal.prg:158 dans programme principal
+type : type incorrect pour « k » : attendu entier, reçu décimal (1.5)
+type : type incorrect pour le paramètre « n » de typee : attendu entier, reçu chaine ("x")
+type : type incorrect pour le résultat de mauvais_resultat : attendu entier, reçu chaine ("deux")
+indexation : indexation d'une valeur nulle (clef « champ »)
+méthode : méthode inconnue : inconnue
+--- base
+2 Bob Cléo
+CLIENTS 3 Ada
+Bob Cléo 
+vrai 2 Bob
+faux vrai
+2
+Cléo Brest
+4
+4
+fin

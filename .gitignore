@@ -1,0 +1,16 @@
+.DS_Store
+atelier-macos-arm64.zip
+macos-arm64.sh
+/out/.travail
+/out/atelier-macos-arm64
+clxe
+liblexisrt-gui.dylib
+liblexisrt.dylib
+/zig
+/bin
+/lib
+/linOS
+/macOS
+/runtime
+/winOS
+clxe-bin-lib-xxxOS-rtm-zig.7z
