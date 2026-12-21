@@ -14,4 +14,6 @@ cp -r bin out/atelier-macos-arm64/atelier.app/Contents/Resources
 cp -r bin/macos-arm64/* out/atelier-macos-arm64/atelier.app/Contents/Resources
 cp -r runtime out/atelier-macos-arm64/atelier.app/Contents/Resources
 #outils/signer_macos.sh "out/atelier-macos-arm64/atelier.app" "Developer ID Application: Jean-Marc QUERE (XXXXXXXXXX)" notarisation
-cp -r out/atelier-macos-arm64/atelier-macos.zip ./atelier-macos-arm64.zip
+#cp out/atelier-macos-arm64/atelier-macos.zip ./atelier-macos-arm64.zip
+cp -r out/atelier-macos-arm64/atelier.app ./atelier.app
+xattr -dr com.apple.quarantine atelier.app

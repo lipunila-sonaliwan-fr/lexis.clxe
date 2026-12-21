@@ -264,23 +264,54 @@ retourner
 
 && Chemin de clxe : à côté du runtime (lexis.outil, dossier bin/<hôte> de clxe), variable
 && d'environnement CLXE, puis le PATH ; nul s'il est introuvable.
+&& Sous Windows, seul clxe.exe se lance (systeme.lancer) : le lanceur « clxe » sans
+&& extension de la racine de clxe est un script shell, et clxe.cmd demanderait cmd.exe ;
+&& depuis eux, on rejoint bin\windows-<arch>\clxe.exe.
 fonction CHEMIN_CLXE()
+  locale cands = {}
   locale p = lexis.outil("clxe")
   si p <> nul
-    retourner p
+    inserer(cands, p)
   finsi
   locale e = systeme.env("CLXE")
-  si e <> nul et e <> "" et fichier.estfichier(e)
-    retourner e
+  si e <> nul et e <> ""
+    inserer(cands, e)
   finsi
   locale win = systeme.plateforme() = "windows"
   locale chemins = systeme.env("PATH") ou ""
   pour chaque d dans decouper(chemins, sisinon(win, ";", ":"))
-    pour chaque n dans sisinon(win, {"clxe.exe", "clxe.cmd"}, {"clxe"})
-      si d <> "" et fichier.estfichier(fichier.joindre(d, n))
-        retourner fichier.joindre(d, n)
+    si d <> ""
+      inserer(cands, fichier.joindre(d, sisinon(win, "clxe.exe", "clxe")))
+      si win
+        inserer(cands, fichier.joindre(d, "clxe.cmd"))
       finsi
-    suivant
+    finsi
+  suivant
+  pour chaque c dans cands
+    locale x = CLXE_EXECUTABLE(c)
+    si x <> nul
+      retourner x
+    finsi
+  suivant
+retourner nul
+
+&& Exécutable lançable pour un chemin candidat de clxe, ou nul
+fonction CLXE_EXECUTABLE(c)
+  si systeme.plateforme() <> "windows"
+    retourner sisinon(fichier.estfichier(c), c, nul)
+  finsi
+  si finitpar(minuscule(c), ".exe")
+    retourner sisinon(fichier.estfichier(c), c, nul)
+  finsi
+  && lanceur (clxe, clxe.cmd) ou chemin sans extension : clxe.exe à côté, sinon celui
+  && de bin\windows-<arch> du dossier de clxe
+  locale d = fichier.dossier(c)
+  locale arch = sisinon(minuscule(systeme.env("PROCESSOR_ARCHITECTURE") ou "") = "arm64", "arm64", "x64")
+  pour chaque x dans {fichier.joindre(d, "clxe.exe"), fichier.joindre(d, "bin", "windows-" + arch, "clxe.exe"), ;
+                      fichier.joindre(d, "bin", "windows-x64", "clxe.exe")}
+    si fichier.estfichier(x)
+      retourner x
+    finsi
   suivant
 retourner nul
 
